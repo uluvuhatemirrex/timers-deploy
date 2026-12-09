@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Timers - Login</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.5.4/dist/css/uikit.min.css" />
+  </head>
+  <body>
+    <section class="uk-container uk-margin-top">
+      <h2>Login</h2>
+      <form id="login-form">
+        <p><input type="text" name="username" class="uk-input" placeholder="Username"></p>
+        <p><input type="password" name="password" class="uk-input" placeholder="Password"></p>
+        <p><button class="uk-button uk-button-primary">Login</button></p>
+      </form>
+
+      <h1>OR</h1>
+      <h2>Signup</h2>
+      <form id="signup-form">
+        <p><input type="text" name="username" class="uk-input" placeholder="Username"></p>
+        <p><input type="password" name="password" class="uk-input" placeholder="Password"></p>
+        <p><button class="uk-button uk-button-primary">Signup</button></p>
+      </form>
+
+      <p id="error" class="uk-text-danger"></p>
+    </section>
+
+    <script>
+      function submit(formId, endpoint) {
+        document.getElementById(formId).addEventListener("submit", function (e) {
+          e.preventDefault();
+          const form = e.target;
+          const body = {
+            username: form.username.value,
+            password: form.password.value,
+          };
+          fetch(endpoint, {
+            method: "post",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.error) {
+                document.getElementById("error").textContent = data.error;
+              } else {
+                window.location = "/";
+              }
+            })
+            .catch((err) => {
+              document.getElementById("error").textContent = err.message;
+            });
+        });
+      }
+      submit("login-form", "/login");
+      submit("signup-form", "/signup");
+    </script>
+  </body>
+</html>
